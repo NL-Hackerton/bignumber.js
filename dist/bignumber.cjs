@@ -76,7 +76,7 @@ function clone(configObject) {
   var div, convertBase,
     basePrefix = /^(-?)0([xbo])(?=[^.])/i,
     isInfinityOrNaN = /^-?(Infinity|NaN)$/,
-    whitespaceOrPlus = /^\s*\+(?!-)|^\s+|\s+$/g,
+    whitespaceOrPlus = /^\s*\+(?!-)|^\s+|(?=(\s+))\1$/g,
     P = BigNumber.prototype = { constructor: BigNumber, toString: null, valueOf: null },
     ONE = new BigNumber(1),
 

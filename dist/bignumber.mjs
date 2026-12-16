@@ -928,14 +928,22 @@ function clone(configObject) {
       i = 0,
       clean = '',
       hasDot = false,
-      prevIsNumeral = false,
-      caseChanged = false;
+      prevIsNumeral = false;
 
     x.s = str.charCodeAt(0) === 45 ? (str = str.slice(1), -1) : 1;
 
+    len = str.length;
+
+    // Allow e.g. hexadecimal 'FF' as well as 'ff'.
+    if (str == str.toUpperCase() && alphabet == alphabet.toLowerCase()) {
+      str = str.toLowerCase();
+    } else if (str == str.toLowerCase() && alphabet == alphabet.toUpperCase()) {
+      str = str.toUpperCase();
+    }
+
     // Check that str is a valid base b number.
     // Underscores as separators are only valid between two numerals.
-    for (len = str.length; i < len; i++) {
+    for (; i < len; i++) {
       c = str.charAt(i);
 
       if (alphabet.indexOf(c) >= 0) {
@@ -957,19 +965,6 @@ function clone(configObject) {
           clean += c;
           hasDot = true;
           prevIsNumeral = false;
-          continue;
-        }
-      } else if (!caseChanged) {
-
-        // Allow e.g. hexadecimal 'FF' as well as 'ff'.
-        if (str == str.toUpperCase() && alphabet == alphabet.toLowerCase() &&
-           (str = str.toLowerCase()) ||
-            str == str.toLowerCase() && alphabet == alphabet.toUpperCase() &&
-           (str = str.toUpperCase())) {
-          i = -1;
-          clean = '';
-          caseChanged = true;
-          hasDot = prevIsNumeral = false;
           continue;
         }
       }
